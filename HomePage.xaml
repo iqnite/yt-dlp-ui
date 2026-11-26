@@ -359,7 +359,7 @@
                     <Expander.Content>
                         <StackPanel Orientation="Vertical"
                                 Spacing="12">
-                            <TextBlock Text="{x:Bind AppVersion, Mode=OneWay}"/>
+                            <TextBlock Text="{x:Bind AppVersion, Mode=OneTime}"/>
                             <TextBlock>
                                 <Hyperlink NavigateUri="https://github.com/iqnite/yt-dlp-ui/issues"
                                            Foreground="{ThemeResource AccentFillColorDefaultBrush}">
