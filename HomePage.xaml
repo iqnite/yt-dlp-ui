@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Page
-    x:Class="YT_DLP_UI.HomePage"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+<Page x:Class="YT_DLP_UI.HomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d">
 
     <Grid Padding="16"
           RowSpacing="8">
@@ -21,8 +20,8 @@
                     <StackPanel Spacing="8">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
                             <TextBox x:Name="LinkTextBox"
@@ -33,20 +32,20 @@
                                      TextWrapping="NoWrap"
                                      PlaceholderText="Enter links to videos, songs, playlists, channels..."
                                      KeyUp="LinkTextBox_KeyUp"
-                                     TextChanged="LinkTextBox_TextChanged"/>
+                                     TextChanged="LinkTextBox_TextChanged" />
                             <Button x:Name="DownloadButton"
                                     Grid.Column="1"
                                     Margin="4"
                                     Content="Paste and Download"
                                     Style="{StaticResource AccentButtonStyle}"
-                                    Click="DownloadButton_Click"/>
+                                    Click="DownloadButton_Click" />
                         </Grid>
 
                         <ProgressBar x:Name="DownloadProgressBar"
                                      Visibility="Collapsed"
                                      IsIndeterminate="True"
                                      ShowPaused="False"
-                                     ShowError="False"/>
+                                     ShowError="False" />
 
                         <InfoBar x:Name="DownloadStatusInfoBar"
                                  IsOpen="False">
@@ -56,8 +55,8 @@
                                         Click="OpenDownloadButton_Click">
                                     <StackPanel Orientation="Horizontal"
                                                 Spacing="3">
-                                        <FontIcon Glyph="&#xE8DA;"/>
-                                        <TextBlock Text="Show"/>
+                                        <FontIcon Glyph="&#xE8DA;" />
+                                        <TextBlock Text="Show" />
                                     </StackPanel>
                                 </Button>
                             </InfoBar.ActionButton>
@@ -69,62 +68,66 @@
                         CornerRadius="8"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                     <StackPanel Orientation="Vertical"
-                            Spacing="12">
+                                Spacing="12">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
                             <FontIcon Glyph="&#xE77B;"
                                       FontSize="24"
-                                      VerticalAlignment="Center"/>
+                                      VerticalAlignment="Center" />
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Profile"
                                            FontWeight="Medium"
-                                           FontSize="16"/>
-                                <TextBlock Text="Manage different download configurations."
+                                           FontSize="16" />
+                                <TextBlock x:Name="ProfileDescriptionTextBlock"
+                                           Text="Manage different download configurations."
+                                           ToolTipService.ToolTip="{x:Bind ProfileDescriptionTextBlock.Text, Mode=OneTime}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                           FontSize="12"/>
+                                           FontSize="12" />
                             </StackPanel>
 
                             <Grid Grid.Column="2"
                                   ColumnSpacing="8">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
                                 <ComboBox x:Name="ProfilesComboBox"
                                           Grid.Column="0"
-                                          SelectionChanged="ProfilesComboBox_SelectionChanged"/>
+                                          SelectionChanged="ProfilesComboBox_SelectionChanged" />
 
                                 <Button Grid.Column="1"
                                         x:Name="AddProfileButton"
                                         ToolTipService.ToolTip="Add profile"
                                         Click="AddProfileButton_Click">
-                                    <FontIcon Glyph="&#xE710;" FontSize="16"/>
+                                    <FontIcon Glyph="&#xE710;"
+                                              FontSize="16" />
                                 </Button>
 
                                 <Button Grid.Column="2"
                                         x:Name="ProfileOptionsButton"
                                         ToolTipService.ToolTip="Profile options">
-                                    <FontIcon Glyph="&#xE712;" FontSize="16"/>
+                                    <FontIcon Glyph="&#xE712;"
+                                              FontSize="16" />
                                     <Button.Flyout>
                                         <MenuFlyout>
                                             <MenuFlyoutItem Text="Rename profile"
                                                             Click="RenameProfileButton_Click">
                                                 <MenuFlyoutItem.Icon>
-                                                    <FontIcon Glyph="&#xE13E;"/>
+                                                    <FontIcon Glyph="&#xE13E;" />
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                             <MenuFlyoutItem Text="Remove profile"
                                                             x:Name="RemoveButton"
                                                             Click="RemoveProfileButton_Click">
                                                 <MenuFlyoutItem.Icon>
-                                                    <FontIcon Glyph="&#xE74D;"/>
+                                                    <FontIcon Glyph="&#xE74D;" />
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                             <MenuFlyoutSeparator />
@@ -158,29 +161,30 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
                         <FontIcon Glyph="&#xE8B7;"
                                   FontSize="24"
-                                  VerticalAlignment="Center"/>
+                                  VerticalAlignment="Center" />
                         <StackPanel Grid.Column="1">
                             <TextBlock Text="Download destination"
                                        FontWeight="Medium"
-                                       FontSize="16"/>
+                                       FontSize="16" />
                             <HyperlinkButton x:Name="PickDestinationOutputTextBlock"
                                              Padding="0"
                                              FontSize="12"
                                              Content="No folder selected"
-                                             Click="OpenDownloadButton_Click"/>
+                                             ToolTipService.ToolTip="{x:Bind PickDestinationOutputTextBlock.Content, Mode=OneWay}"
+                                             Click="OpenDownloadButton_Click" />
                         </StackPanel>
                         <Button x:Name="PickDestinationButton"
                                 Grid.Column="2"
                                 VerticalAlignment="Center"
                                 Content="Change folder"
-                                Click="PickDestinationButton_Click"/>
+                                Click="PickDestinationButton_Click" />
                     </Grid>
                 </Border>
 
@@ -189,21 +193,23 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
                         <FontIcon Glyph="&#xEA69;"
                                   FontSize="24"
-                                  VerticalAlignment="Center"/>
+                                  VerticalAlignment="Center" />
                         <StackPanel Grid.Column="1">
                             <TextBlock Text="Format"
                                        FontWeight="Medium"
-                                       FontSize="16"/>
-                            <TextBlock Text="The file format the downloaded video will be saved as."
+                                       FontSize="16" />
+                            <TextBlock x:Name="FormatDescriptionTextBlock"
+                                       Text="The file format the downloaded video will be saved as."
+                                       ToolTipService.ToolTip="{x:Bind FormatDescriptionTextBlock.Text, Mode=OneTime}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       FontSize="12"/>
+                                       FontSize="12" />
                         </StackPanel>
                         <ComboBox x:Name="FormatComboBox"
                                   Grid.Column="2"
@@ -225,21 +231,23 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                     <Grid ColumnSpacing="12">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
                         <FontIcon Glyph="&#xE8EC;"
                                   FontSize="24"
-                                  VerticalAlignment="Center"/>
+                                  VerticalAlignment="Center" />
                         <StackPanel Grid.Column="1">
                             <TextBlock Text="Embed Metadata"
                                        FontWeight="Medium"
-                                       FontSize="16"/>
-                            <TextBlock Text="Add thumbnail, subtitles, author, and other information to the downloaded file. Disable this option if you run into download issues."
+                                       FontSize="16" />
+                            <TextBlock x:Name="EmbedMetadataDescriptionTextBlock"
+                                       Text="Add thumbnail, subtitles, author, and other information to the downloaded file. Disable this option if you run into download issues."
+                                       ToolTipService.ToolTip="{x:Bind EmbedMetadataDescriptionTextBlock.Text, Mode=OneTime}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                       FontSize="12"/>
+                                       FontSize="12" />
                         </StackPanel>
                         <ToggleSwitch x:Name="EmbedMetadataToggle"
                                       Grid.Column="2"
@@ -247,7 +255,7 @@
                                       VerticalAlignment="Center"
                                       HorizontalContentAlignment="Right"
                                       MinWidth="0"
-                                      Toggled="EmbedMetadataToggle_Toggled"/>
+                                      Toggled="EmbedMetadataToggle_Toggled" />
                     </Grid>
                 </Border>
 
@@ -268,7 +276,9 @@
                             <TextBlock Text="Remove sponsor clips"
                                        FontWeight="Medium"
                                        FontSize="16" />
-                            <TextBlock Text="Remove sponsored segments from the downloaded file. To support creators, you should leave this option off. Disable this option if you run into download issues."
+                            <TextBlock x:Name="SponsorblockDescriptionTextBlock"
+                                       Text="Remove sponsored segments from the downloaded file. You should turn this option off to support creators or if you run into download issues."
+                                       ToolTipService.ToolTip="{x:Bind SponsorblockDescriptionTextBlock.Text, Mode=OneTime}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        FontSize="12" />
                         </StackPanel>
@@ -287,46 +297,50 @@
                     <Expander.Header>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
                             <FontIcon Glyph="&#xE9F5;"
                                       FontSize="24"
-                                      VerticalAlignment="Center"/>
+                                      VerticalAlignment="Center" />
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Advanced options"
                                            FontWeight="Medium"
-                                           FontSize="16"/>
-                                <TextBlock FontSize="12"
+                                           FontSize="16" />
+                                <TextBlock x:Name="AdvancedOptionsDescriptionTextBlock"
+                                           FontSize="12"
+                                           ToolTipService.ToolTip="Settings intended for troubleshooting and advanced users. See the yt-dlp documentation for details."
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}">
-                                    <Run Text="Settings intended for troubleshooting and advanced users. See the"/>
+                                    <Run Text="Settings intended for troubleshooting and advanced users. See the" />
                                     <Hyperlink NavigateUri="https://github.com/yt-dlp/yt-dlp#usage-and-options"
                                                Foreground="{ThemeResource AccentFillColorDefaultBrush}">
-                                        <Run Text="yt-dlp documentation"/>
+                                        <Run Text="yt-dlp documentation" />
                                     </Hyperlink>
-                                    <Run Text="for details."/>
+                                    <Run Text="for details." />
                                 </TextBlock>
                             </StackPanel>
                         </Grid>
                     </Expander.Header>
                     <Expander.Content>
                         <StackPanel Orientation="Vertical"
-                                Spacing="12">
-                            <TextBlock Text="Additional command arguments"/>
+                                    Spacing="12">
+                            <TextBlock Text="Additional command arguments"
+                                       ToolTipService.ToolTip="Additional command arguments to pass to yt-dlp. See the yt-dlp documentation for a list of available options." />
                             <TextBox x:Name="AdditionalArgumentsTextBox"
                                      HorizontalAlignment="Stretch"
                                      VerticalAlignment="Stretch"
-                                     TextChanged="AdditionalArgumentsTextBox_TextChanged"/>
+                                     TextChanged="AdditionalArgumentsTextBox_TextChanged" />
                             <ToggleSwitch x:Name="UseSystemFFMPEGToggle"
                                           Header="Override bundled tools"
-                                          Toggled="UseSystemFFMPEGToggle_Toggled"/>
+                                          ToolTipService.ToolTip="Use the dependencies from your PATH instead of the bundled one."
+                                          Toggled="UseSystemFFMPEGToggle_Toggled" />
                             <Button x:Name="SaveSettingsButton"
                                     Content="Save"
-                                    Click="SaveSettingsUI"/>
+                                    Click="SaveSettingsUI" />
                             <Button x:Name="CopyCommandButton"
                                     Content="Copy download command"
-                                    Click="CopyCommandButton_Click"/>
+                                    Click="CopyCommandButton_Click" />
                             <Button x:Name="CopyAppDataPathButton"
                                     Content="Copy app data path"
                                     Click="CopyAppDataPathButton_Click" />
@@ -339,13 +353,13 @@
                     <Expander.Header>
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
                             <FontIcon Glyph="&#xE946;"
                                       FontSize="24"
-                                      VerticalAlignment="Center"/>
+                                      VerticalAlignment="Center" />
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="About"
                                            FontWeight="Medium"
@@ -358,8 +372,8 @@
                     </Expander.Header>
                     <Expander.Content>
                         <StackPanel Orientation="Vertical"
-                                Spacing="12">
-                            <TextBlock Text="{x:Bind AppVersion, Mode=OneTime}"/>
+                                    Spacing="12">
+                            <TextBlock Text="{x:Bind AppVersion, Mode=OneTime}" />
                             <TextBlock>
                                 <Hyperlink NavigateUri="https://github.com/iqnite/yt-dlp-ui/issues"
                                            Foreground="{ThemeResource AccentFillColorDefaultBrush}">
@@ -423,34 +437,53 @@
         </ScrollView>
 
         <ProgressRing x:Name="SavingSettingsProgressRing"
-                      IsActive="False"/>
+                      IsActive="False" />
     </Grid>
 
     <Page.Resources>
         <!-- Input Flyouts attached as resources so they can be shown via code-behind -->
-        <Flyout x:Name="AddProfileFlyout" Placement="Bottom">
-            <StackPanel Spacing="8" Orientation="Vertical">
-                <TextBox x:Name="AddProfileNameTextBox" PlaceholderText="Profile name" KeyUp="AddProfileNameTextBox_KeyUp" MinWidth="200"/>
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Button Content="Confirm" Click="AddProfileConfirm_Click"/>
+        <Flyout x:Name="AddProfileFlyout"
+                Placement="Bottom">
+            <StackPanel Spacing="8"
+                        Orientation="Vertical">
+                <TextBox x:Name="AddProfileNameTextBox"
+                         PlaceholderText="Profile name"
+                         KeyUp="AddProfileNameTextBox_KeyUp"
+                         MinWidth="200" />
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+                    <Button Content="Confirm"
+                            Click="AddProfileConfirm_Click" />
                 </StackPanel>
             </StackPanel>
         </Flyout>
 
-        <Flyout x:Name="RenameProfileFlyout" Placement="Bottom">
-            <StackPanel Spacing="8" Orientation="Vertical">
-                <TextBox x:Name="RenameProfileNameTextBox" PlaceholderText="New name" KeyUp="RenameProfileNameTextBox_KeyUp" MinWidth="200"/>
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Button Content="Confirm" Click="RenameProfileConfirm_Click"/>
+        <Flyout x:Name="RenameProfileFlyout"
+                Placement="Bottom">
+            <StackPanel Spacing="8"
+                        Orientation="Vertical">
+                <TextBox x:Name="RenameProfileNameTextBox"
+                         PlaceholderText="New name"
+                         KeyUp="RenameProfileNameTextBox_KeyUp"
+                         MinWidth="200" />
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+                    <Button Content="Confirm"
+                            Click="RenameProfileConfirm_Click" />
                 </StackPanel>
             </StackPanel>
         </Flyout>
 
-        <Flyout x:Name="RemoveProfileFlyout" Placement="Bottom">
-            <StackPanel Spacing="12" Orientation="Vertical">
-                <TextBlock Text="Remove this profile?" FontWeight="Medium"/>
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Button Content="Remove" Click="RemoveProfileConfirm_Click"/>
+        <Flyout x:Name="RemoveProfileFlyout"
+                Placement="Bottom">
+            <StackPanel Spacing="12"
+                        Orientation="Vertical">
+                <TextBlock Text="Remove this profile?"
+                           FontWeight="Medium" />
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+                    <Button Content="Remove"
+                            Click="RemoveProfileConfirm_Click" />
                 </StackPanel>
             </StackPanel>
         </Flyout>
