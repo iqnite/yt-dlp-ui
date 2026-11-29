@@ -43,6 +43,7 @@ namespace YT_DLP_UI
             public string Format { get; set; } = "mp4";
             public bool EmbedMetadata { get; set; } = true;
             public bool Sponsorblock { get; set; } = false;
+            public bool YesPlaylist { get; set; } = false;
             public bool UseSystemFFMPEG { get; set; }
         }
 
@@ -106,6 +107,15 @@ namespace YT_DLP_UI
             if (sender is ToggleSwitch toggle)
             {
                 Settings.GetActiveProfile().Sponsorblock = toggle.IsOn;
+            }
+            SaveSettingsUI(sender, e);
+        }
+
+        private void YesPlaylistToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            if (sender is ToggleSwitch toggle)
+            {
+                Settings.GetActiveProfile().YesPlaylist = toggle.IsOn;
             }
             SaveSettingsUI(sender, e);
         }
@@ -212,6 +222,7 @@ namespace YT_DLP_UI
                                 Format = loadedOldSettings.Format,
                                 EmbedMetadata = loadedOldSettings.EmbedMetadata,
                                 Sponsorblock = loadedOldSettings.Sponsorblock,
+                                YesPlaylist = loadedOldSettings.YesPlaylist,
                                 UseSystemFFMPEG = loadedOldSettings.UseSystemFFMPEG
                             } ],
                         ActiveProfileId = 0

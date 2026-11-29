@@ -292,6 +292,39 @@
                     </Grid>
                 </Border>
 
+                <Border Padding="12"
+                        CornerRadius="8"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <FontIcon Glyph="&#xE71D;"
+                                  FontSize="24"
+                                  VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Download playlists automatically"
+                                       FontWeight="Medium"
+                                       FontSize="16" />
+                            <TextBlock x:Name="YesPlaylistDescriptionTextBlock"
+                                       Text="If a video link contains a playlist, it will be downloaded automatically. Direct links to playlists will always be downloaded."
+                                       ToolTipService.ToolTip="{x:Bind YesPlaylistDescriptionTextBlock.Text, Mode=OneTime}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       FontSize="12" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="YesPlaylistToggle"
+                                      Grid.Column="2"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      HorizontalContentAlignment="Right"
+                                      MinWidth="0"
+                                      Toggled="YesPlaylistToggle_Toggled" />
+                    </Grid>
+                </Border>
+
                 <Expander HorizontalAlignment="Stretch"
                           Padding="12">
                     <Expander.Header>

@@ -106,6 +106,7 @@ public sealed partial class HomePage : Page, IDisposable
             AdditionalArgumentsTextBox.Text = appSettingsProfile.AdditionalArguments;
             EmbedMetadataToggle.IsOn = appSettingsProfile.EmbedMetadata;
             SponsorblockToggle.IsOn = appSettingsProfile.Sponsorblock;
+            YesPlaylistToggle.IsOn = appSettingsProfile.YesPlaylist;
             UseSystemFFMPEGToggle.IsOn = appSettingsProfile.UseSystemFFMPEG;
             BadgeNotificationManager.Current.SetBadgeAsGlyph(BadgeNotificationGlyph.None);
         }
@@ -213,6 +214,7 @@ public sealed partial class HomePage : Page, IDisposable
             Format = Settings.GetActiveProfile().Format,
             EmbedMetadata = Settings.GetActiveProfile().EmbedMetadata,
             Sponsorblock = Settings.GetActiveProfile().Sponsorblock,
+            YesPlaylist = Settings.GetActiveProfile().YesPlaylist,
             UseSystemFFMPEG = Settings.GetActiveProfile().UseSystemFFMPEG
         };
         Settings.AddAndUseProfile(newProfile);
@@ -487,6 +489,7 @@ public sealed partial class HomePage : Page, IDisposable
             + (Settings.GetActiveProfile().Format.Equals("advanced", StringComparison.CurrentCultureIgnoreCase) ? "" : $" -t \"{Settings.GetActiveProfile().Format.ToLower()}\"")
             + (Settings.GetActiveProfile().EmbedMetadata ? " --embed-metadata --embed-subs --embed-thumbnail" : "")
             + (Settings.GetActiveProfile().Sponsorblock ? " --sponsorblock-remove sponsor" : "")
+            + (Settings.GetActiveProfile().YesPlaylist ? " --yes-playlist" : " --no-playlist")
             + " " + Settings.GetActiveProfile().AdditionalArguments
             + " " + link;
     }
