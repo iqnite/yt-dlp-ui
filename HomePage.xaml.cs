@@ -40,12 +40,12 @@ public sealed partial class HomePage : Page, IDisposable
             try
             {
                 var version = Package.Current.Id.Version;
-                return $"Version: {version.Major}.{version.Minor}.{version.Build}.{version.Revision}";
+                return $"{version.Major}.{version.Minor}.{version.Build}.{version.Revision}";
             }
             catch
             {
                 var version = Assembly.GetExecutingAssembly().GetName().Version;
-                return $"Version: {(version is null ? "unknown" : $"{version.Major}.{version.Minor}.{version.Build}.{version.Revision}")}";
+                return version is null ? "unknown" : $"{version.Major}.{version.Minor}.{version.Build}.{version.Revision}";
             }
         }
     }
@@ -587,6 +587,13 @@ public sealed partial class HomePage : Page, IDisposable
         string command = $"{YTDLPPath} {GetDownloadArguments(link)}";
         var dataPackage = new DataPackage();
         dataPackage.SetText(command);
+        Clipboard.SetContent(dataPackage);
+    }
+
+    private void AppVersionHyperlink_Click(object sender, RoutedEventArgs e)
+    {
+        var dataPackage = new DataPackage();
+        dataPackage.SetText(AppVersion);
         Clipboard.SetContent(dataPackage);
     }
 
