@@ -310,7 +310,7 @@
                                        FontWeight="Medium"
                                        FontSize="16" />
                             <TextBlock x:Name="YesPlaylistDescriptionTextBlock"
-                                       Text="If a video link contains a playlist, it will be downloaded automatically. Direct links to playlists will always be downloaded."
+                                       Text="Download the entire playlist when a video link contains a playlist. Direct links to playlists will always be downloaded, regardless of this setting."
                                        ToolTipService.ToolTip="{x:Bind YesPlaylistDescriptionTextBlock.Text, Mode=OneTime}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                        FontSize="12" />
