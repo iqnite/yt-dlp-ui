@@ -1,5 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using System;
+using System.Runtime.InteropServices;
 using Windows.Graphics;
 using Windows.Storage;
 
@@ -16,10 +18,12 @@ namespace YT_DLP_UI
         private const string WindowWidthSetting = "MainWindowWidth";
         private const string WindowHeightSetting = "MainWindowHeight";
         private const string WindowMaximizedSetting = "MainWindowMaximized";
+        private readonly ITaskbarList3 TaskbarList = (ITaskbarList3)new TaskbarListComObject();
 
         public MainWindow()
         {
             InitializeComponent();
+            Marshal.ThrowExceptionForHR(TaskbarList.HrInit());
             RestoreWindowSize();
             AppWindow.Changed += AppWindow_Changed;
 
@@ -28,6 +32,25 @@ namespace YT_DLP_UI
             // Replace system title bar with the WinUI TitleBar.
             SetTitleBar(AppTitleBar);
         }
+
+        public void SetTaskbarProgressIndeterminate()
+        {
+            Marshal.ThrowExceptionForHR(TaskbarList.SetProgressState(GetWindowHandle(), TaskbarProgressState.Indeterminate));
+        }
+
+        public void SetTaskbarProgress(ulong completed, ulong total)
+        {
+            IntPtr windowHandle = GetWindowHandle();
+            Marshal.ThrowExceptionForHR(TaskbarList.SetProgressState(windowHandle, TaskbarProgressState.Normal));
+            Marshal.ThrowExceptionForHR(TaskbarList.SetProgressValue(windowHandle, completed, total));
+        }
+
+        public void ClearTaskbarProgress()
+        {
+            Marshal.ThrowExceptionForHR(TaskbarList.SetProgressState(GetWindowHandle(), TaskbarProgressState.NoProgress));
+        }
+
+        private IntPtr GetWindowHandle() => WinRT.Interop.WindowNative.GetWindowHandle(this);
 
         private void RestoreWindowSize()
         {
@@ -65,6 +88,34 @@ namespace YT_DLP_UI
                 settings[WindowWidthSetting] = sender.Size.Width;
                 settings[WindowHeightSetting] = sender.Size.Height;
             }
+        }
+
+        private enum TaskbarProgressState
+        {
+            NoProgress,
+            Indeterminate,
+            Normal
+        }
+
+        [ComImport]
+        [Guid("EA1AFB91-9E28-4B86-90E9-9E9F8A5EEFAF")]
+        [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface ITaskbarList3
+        {
+            [PreserveSig] int HrInit();
+            [PreserveSig] int AddTab(IntPtr hwnd);
+            [PreserveSig] int DeleteTab(IntPtr hwnd);
+            [PreserveSig] int ActivateTab(IntPtr hwnd);
+            [PreserveSig] int SetActiveAlt(IntPtr hwnd);
+            [PreserveSig] int MarkFullscreenWindow(IntPtr hwnd, [MarshalAs(UnmanagedType.Bool)] bool fullscreen);
+            [PreserveSig] int SetProgressValue(IntPtr hwnd, ulong completed, ulong total);
+            [PreserveSig] int SetProgressState(IntPtr hwnd, TaskbarProgressState state);
+        }
+
+        [ComImport]
+        [Guid("56FDF344-FD6D-11D0-958A-006097C9A090")]
+        private class TaskbarListComObject
+        {
         }
     }
 }

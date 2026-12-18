@@ -1,7 +1,6 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using Microsoft.Windows.BadgeNotifications;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -108,7 +107,6 @@ public sealed partial class HomePage : Page, IDisposable
             SponsorblockToggle.IsOn = appSettingsProfile.Sponsorblock;
             YesPlaylistToggle.IsOn = appSettingsProfile.YesPlaylist;
             UseSystemFFMPEGToggle.IsOn = appSettingsProfile.UseSystemFFMPEG;
-            BadgeNotificationManager.Current.SetBadgeAsGlyph(BadgeNotificationGlyph.None);
         }
         finally
         {
@@ -370,7 +368,7 @@ public sealed partial class HomePage : Page, IDisposable
         OpenDownloadButton.Visibility = Visibility.Collapsed;
         UpdateDownloadButton();
         DownloadProgressBar.IsIndeterminate = true;
-        BadgeNotificationManager.Current.SetBadgeAsGlyph(BadgeNotificationGlyph.Activity);
+        App.MainWindow.SetTaskbarProgressIndeterminate();
         DownloadProgressBar.Minimum = 0;
         DownloadProgressBar.Maximum = 100;
         DownloadProgressBar.Value = 0;
@@ -414,6 +412,8 @@ public sealed partial class HomePage : Page, IDisposable
                         {
                             DownloadProgressBar.IsIndeterminate = false;
                             DownloadProgressBar.Value = (double)percent;
+                            ulong taskbarValue = (ulong)Math.Round(Math.Clamp(percent, 0, 100) * 100);
+                            App.MainWindow.SetTaskbarProgress(taskbarValue, 10000);
                         });
                     }
                 }
@@ -478,7 +478,7 @@ public sealed partial class HomePage : Page, IDisposable
             DownloadStatusInfoBar.IsClosable = true;
             DownloadProgressBar.Visibility = Visibility.Collapsed;
             UpdateDownloadButton();
-            BadgeNotificationManager.Current.ClearBadge();
+            App.MainWindow.ClearTaskbarProgress();
         }
     }
 
